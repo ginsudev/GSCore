@@ -8,9 +8,10 @@
 #ifndef GSCoreC_h
 #define GSCoreC_h
 
-#include "SBIconController.h"
+#import <UIKit/UIKit.h>
 #include "FBSSystemService.h"
 #include "UIDevice.h"
 #include "CLLocationManager.h"
+#include "GSIconHelper.h"
 
 #endif /* GSCoreC_h */

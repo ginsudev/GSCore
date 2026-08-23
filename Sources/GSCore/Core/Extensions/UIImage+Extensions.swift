@@ -11,24 +11,11 @@ import UIKit
 extension UIImage {
     
     public static func icon(bundleIdentifier: String) -> UIImage? {
-        guard let iconController = _SBIconController.sharedInstanceIfExists(),
-              let model = iconController.model,
-              let icon = model.expectedIcon(forDisplayIdentifier: bundleIdentifier)
-        else { return nil }
-        
-        let imageSize = CGSize(
-            width: 60,
-            height: 60
+        GSCoreIconForBundleIdentifier(
+            bundleIdentifier,
+            CGSize(width: 60, height: 60),
+            UIScreen.main.scale
         )
-        
-        let imageInfo = SBIconImageInfo(
-            size: imageSize,
-            scale: UIScreen.main.scale,
-            continuousCornerRadius: 12
-        )
-
-        guard let image = icon.generateImage(with: imageInfo) else { return nil }
-        return image
     }
     
     public func dominantColour() -> UIColor {
