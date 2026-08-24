@@ -6,7 +6,7 @@ ROOTLESS ?= 0
 ARCHS = arm64 arm64e
 INSTALL_TARGET_PROCESSES = SpringBoard
 TARGET = iphone:clang:16.5:14.5
-PACKAGE_VERSION = 2.0.3
+PACKAGE_VERSION = 2.0.4
 
 # Rootless / Rootful settings
 ifeq ($(ROOTLESS),1)
@@ -16,7 +16,6 @@ endif
 include $(THEOS)/makefiles/common.mk
 
 FRAMEWORK_NAME = GSCore
-GSCore_PRIVATE_FRAMEWORKS = SpringBoard IconServices
 GSCore_FILES = $(shell find Sources/GSCore -name '*.swift') $(shell find Sources/GSCoreC -name '*.m' -o -name '*.c' -o -name '*.mm' -o -name '*.cpp')
 GSCore_SWIFTFLAGS = -ISources/GSCoreC/include
 GSCore_SWIFTFLAGS += -enable-library-evolution

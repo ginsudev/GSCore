@@ -13,8 +13,8 @@ UIImage *GSCoreIconForBundleIdentifier(NSString *bundleIdentifier, CGSize size, 
         // ISBundleIdentifierIcon (and ISIconManager) are local symbols in IconServices —
         // not exported — so they must be looked up at runtime instead of referenced
         // directly, otherwise dyld fails with "Symbol not found" at load time.
-        Class iconClass = NSClassFromString(@"ISBundleIdentifierIcon");
-        Class descriptorClass = NSClassFromString(@"ISImageDescriptor");
+        Class iconClass = objc_getClass("ISBundleIdentifierIcon");
+        Class descriptorClass = objc_getClass("ISImageDescriptor");
         if (!iconClass || !descriptorClass) return nil;
         
         ISBundleIdentifierIcon *icon = (ISBundleIdentifierIcon *)[iconClass alloc];
@@ -24,18 +24,25 @@ UIImage *GSCoreIconForBundleIdentifier(NSString *bundleIdentifier, CGSize size, 
         ISImageDescriptor *descriptor = (ISImageDescriptor *)[descriptorClass alloc];
         descriptor = [descriptor initWithSize:size scale:scale];
         
-        id imageObject = [icon prepareImageForDescriptor:descriptor];
-        if (!imageObject) return nil;
-        UIImage *bridge = (UIImage *)imageObject; // IF*Image responds to -CGImage and -scale
-        CGImageRef cgImage = bridge.CGImage;
+        ISImage *image = [icon prepareImageForDescriptor:descriptor];
+        if (!image) return nil;
+        
+        CGImageRef cgImage = image.CGImage;
         if (!cgImage) return nil;
-        return [UIImage imageWithCGImage:cgImage scale:bridge.scale orientation:UIImageOrientationUp];
+        
+        return [UIImage imageWithCGImage:cgImage scale:image.scale orientation:UIImageOrientationUp];
     } else {
-        // Older iOS use SpringBoard API because IconServices does not exist.
-        struct SBIconImageInfo info = { size, scale, 12.0 };
-        SBIconModel *model = [[SBIconController sharedInstanceIfExists] model];
-        SBIcon *icon = [model expectedIconForDisplayIdentifier:bundleIdentifier];
-        UIImage *iconImage = [icon generateIconImageWithInfo:info];
-        return iconImage;
+        Class iconFactoryClass = objc_getClass("ISIconFactory");
+        
+        ISIconFactory *icon = (ISIconFactory *)[iconFactoryClass alloc];
+        icon = [icon initWithBundleIdentifier:bundleIdentifier];
+        
+        ISImage *image = [icon imageForSize:size scale:scale];
+        if (!image) return nil;
+        
+        CGImageRef cgImage = image.CGImage;
+        if (!cgImage) return nil;
+        
+        return [UIImage imageWithCGImage:cgImage scale:image.scale orientation:UIImageOrientationUp];
     }
 }

@@ -10,9 +10,12 @@
 
 #import <UIKit/UIKit.h>
 
-// ISBundleIdentifierIcon is a local (non-exported) class symbol in IconServices,
-// so it's resolved at runtime in GSIconHelper.m rather than referenced directly.
 UIImage *GSCoreIconForBundleIdentifier(NSString *bundleIdentifier, CGSize size, CGFloat scale);
+
+@interface ISImage : NSObject
+@property (readonly) double scale;
+-(CGImageRef)CGImage;
+@end
 
 // MARK: iOS 15+
 
@@ -21,7 +24,8 @@ UIImage *GSCoreIconForBundleIdentifier(NSString *bundleIdentifier, CGSize size, 
 @end
 
 @interface ISIcon : NSObject
-- (id)prepareImageForDescriptor:(ISImageDescriptor *)descriptor;
+- (ISImage *)prepareImageForDescriptor:(ISImageDescriptor *)descriptor API_AVAILABLE(ios(15));
+- (ISImage *)imageForSize:(CGSize)arg1 scale:(double)arg2;
 @end
 
 @interface ISBundleIdentifierIcon : ISIcon
@@ -30,23 +34,8 @@ UIImage *GSCoreIconForBundleIdentifier(NSString *bundleIdentifier, CGSize size, 
 
 // MARK: iOS 14+
 
-struct SBIconImageInfo {
-    struct CGSize size;
-    double scale;
-    double continuousCornerRadius;
-};
-
-@interface SBIcon : NSObject
-- (UIImage *)generateIconImageWithInfo:(struct SBIconImageInfo)arg1;
-@end
-
-@interface SBIconModel : NSObject
-- (SBIcon *)expectedIconForDisplayIdentifier:(id)arg1;
-@end
-
-@interface SBIconController : NSObject
-@property (nonatomic,retain) SBIconModel * model;
-+ (instancetype)sharedInstanceIfExists;
+@interface ISIconFactory : ISIcon
+-(instancetype)initWithBundleIdentifier:(id)arg1;
 @end
 
 #endif /* GSIconHelper_h */
