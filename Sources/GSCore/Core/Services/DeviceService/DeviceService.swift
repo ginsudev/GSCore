@@ -14,12 +14,12 @@ public struct DeviceService {
 
 public extension DeviceService {
     func respring() {
-        let action = _SBSRelaunchAction(
+        let action = GSCSBSRelaunchAction(
             reason: "RestartRenderServer",
             options: .fadeToBlackTransition,
             targetURL: nil
         )
         
-        _FBSSystemService.shared().send([action], withResult: nil)
+        GSCFBSSystemService.shared().send([action], withResult: nil)
     }
 }

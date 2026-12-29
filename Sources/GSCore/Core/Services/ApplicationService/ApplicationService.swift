@@ -31,7 +31,7 @@ public extension ApplicationService {
     }
     
     func open(app: App) {
-        let service = _FBSSystemService.shared()
+        let service = GSCFBSSystemService.shared()
         
         let launchOptions = [
             Self.PromptUnlockDeviceKey : NSNumber(value: 1),
