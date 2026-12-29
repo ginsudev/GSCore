@@ -12,7 +12,6 @@
 
 @interface UIDevice (GSCore)
 + (BOOL)_hasHomeButton;
-+ (BOOL)currentIsIPad;
 @end
 
 #endif /* UIDevice_h */

@@ -11,6 +11,6 @@ import UIKit.UIDevice
 extension UIDevice {
     
     public static var isFaceIDiPhone: Bool {
-        !currentIsIPad() && !_hasHomeButton()
+        current.userInterfaceIdiom != .pad && !_hasHomeButton()
     }
 }

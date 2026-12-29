@@ -25,7 +25,7 @@ public final class GlobalState: ObservableObject {
 
 public extension GlobalState {
     var isLandscapeExcludingiPad: Bool {
-        isLandscape && !UIDevice.currentIsIPad()
+        isLandscape && UIDevice.current.userInterfaceIdiom != .pad
     }
 }
 
