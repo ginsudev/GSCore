@@ -20,7 +20,17 @@ public extension Ecosystem {
         }
         
         var prefsPath: String {
-            "\(Directory.prefs)/\(prefsName)"
+            "\(prefsDirectory)/\(prefsName)"
+        }
+        
+        /// Must match the folder each tweak saves its settings in. They only differ on rootless.
+        var prefsDirectory: String {
+            switch self {
+            case .androBar, .dockSearch: return Directory.prefs
+            case .dualclock2, .dodo: return Directory.systemPrefs
+            // Has no settings, so there's never a file to find.
+            case .ramUnderTime: return Directory.prefs
+            }
         }
         
         var dylibName: String {
